@@ -1,0 +1,29 @@
+# Android build output and local signing material
+/build/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.jks
+*.p12
+*.keystore
+*.pem
+*.key
+local.properties
+keystore.properties
+.env
+.env.*
+
+# IDE and local test output
+.gradle/
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.zip
+*.mov
+*.mp4
+!res/raw/alpine.mp4
