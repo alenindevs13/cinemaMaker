@@ -1,0 +1,29 @@
+name: Publish Cinema Maker 0.1.1
+on:
+  push:
+    branches: ['release/v0.1.1']
+    paths: ['dist/**', '.github/workflows/release.yml']
+permissions:
+  contents: write
+concurrency: cinema-maker-release-0.1.1
+jobs:
+  publish:
+    if: github.repository == 'alenindevs13/cinemaMaker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the signed package and publish the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in CinemaMaker-0.1.1.apk SHA256SUMS.txt release-notes.md; do
+            gh api "repos/$GH_REPO/contents/dist/$file?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          echo 'e42821900b9ac38a62b0dffa7e6d78a864c9db1c9bc5fed072fa42e62906c54e  CinemaMaker-0.1.1.apk' | sha256sum --check
+          sha256sum CinemaMaker-0.1.1.apk | cmp - SHA256SUMS.txt
+          gh release create v0.1.1 CinemaMaker-0.1.1.apk SHA256SUMS.txt \
+            --target '3a06aaa44aa18f32f6e9484f646520919d1f1413' --prerelease \
+            --title 'Cinema Maker 0.1.1 · Семь силуэтов' --notes-file release-notes.md
