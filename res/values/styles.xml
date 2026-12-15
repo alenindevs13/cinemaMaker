@@ -1,0 +1,14 @@
+<resources>
+    <color name="ink">#0E0F11</color>
+    <color name="lime">#D2FF66</color>
+    <style name="Cinema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/lime</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
