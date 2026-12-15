@@ -12,16 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check out release files
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: dist
       - name: Verify the signed package and publish the prerelease
+        working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
-          for file in CinemaMaker-0.1.1.apk SHA256SUMS.txt release-notes.md; do
-            gh api "repos/$GH_REPO/contents/dist/$file?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$file"
-          done
           echo 'e42821900b9ac38a62b0dffa7e6d78a864c9db1c9bc5fed072fa42e62906c54e  CinemaMaker-0.1.1.apk' | sha256sum --check
           sha256sum CinemaMaker-0.1.1.apk | cmp - SHA256SUMS.txt
           gh release create v0.1.1 CinemaMaker-0.1.1.apk SHA256SUMS.txt \
